@@ -12,7 +12,9 @@
     ./modules/packages.nix
     ./modules/artcraft.nix
     ./modules/pico-8.nix
-    ./modules/horizon.nix
+    # Horizon disabled: this machine has no hardware Vulkan (llvmpipe only).
+    # Re-enable when the new computer is here.
+    # ./modules/horizon.nix
     ./modules/bluetooth.nix
     ./modules/display.nix
     ./modules/audio.nix

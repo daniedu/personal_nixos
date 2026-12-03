@@ -31,6 +31,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    amane-shell = {
+      url = "path:/home/work/Projects/rust/amane";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Games kept in their own flakes so they can be pulled in only where used.
+    dodonpachi = {
+      url = "path:/home/work/Projects/nixosconfig/dodonpachi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    horizon = {
+      url = "path:/home/work/Projects/nixosconfig/horizon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     vicinae.url = "github:vicinaehq/vicinae";
 
     vicinae-extensions = {
@@ -79,27 +95,17 @@
       };
     in
     {
-      # Expose for `nix build .#kson-rs` / `nix build .#sdoj-recomp` / `nix build .#neo-writer`
-      # The four ArtCraft apps build too, but only if you ask: they are gated by
-      # the `artcraft.enable` toggle in modules/artcraft.nix.
+      # Expose for `nix build .#kson-rs` / `nix build .#neo-writer`
       packages.${system} =
         let
           kson-rs = pkgs.callPackage ./packages/kson-rs.nix { };
-          sdoj-recomp = pkgs.callPackage ./packages/sdoj-recomp.nix { };
           neo-writer = pkgs.callPackage ./packages/neo-writer.nix { };
         in
         {
-          inherit kson-rs sdoj-recomp neo-writer;
+          inherit kson-rs neo-writer;
           default = kson-rs;
-          # Horizon – Minecraft: Java Edition 26.3 in Rust (launcher).
-          horizon-launcher = pkgs.callPackage ./packages/horizon-launcher.nix { };
         }
         // {
-          # Built only when named explicitly, e.g. `nix build .#photocraft`.
-          photocraft = pkgs.callPackage ./packages/photocraft.nix { };
-          vectorcraft = pkgs.callPackage ./packages/vectorcraft.nix { };
-          filmcraft = pkgs.callPackage ./packages/filmcraft.nix { };
-          pdfcraft = pkgs.callPackage ./packages/pdfcraft.nix { };
           # PICO-8 – commercial, so the archive has to be in the Nix store
           # first (see packages/pico-8.nix for the nix-prefetch-url line).
           pico-8 = pkgs.callPackage ./packages/pico-8.nix { };
@@ -113,17 +119,6 @@
             deadnix
           ];
         };
-
-        # The launcher compiles native Horizon mods with its own Rust, but on
-        # Linux it still needs a C compiler, pkg-config and the ALSA/udev
-        # headers. Enter with: nix develop .#horizon-mod
-        horizon-mod = pkgs.mkShell {
-          packages = with pkgs; [
-            pkg-config
-            alsa-lib
-            udev
-          ];
-        };
       };
 
       nixosConfigurations.dan = nixpkgs.lib.nixosSystem {
@@ -132,6 +127,14 @@
         modules = [
           inputs.mangowm.nixosModules.mango
           stylix.nixosModules.stylix
+          # Games now live in their own flakes. Both stay off until enabled
+          # explicitly; Horizon additionally needs real Vulkan (llvmpipe here).
+          inputs.dodonpachi.nixosModules.default
+          inputs.horizon.nixosModules.default
+          ({ lib, ... }: {
+            dodonpachi.enable = lib.mkDefault false;
+            horizon.enable = lib.mkDefault false;
+          })
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
@@ -142,7 +145,7 @@
               users.dan = import ./users/dan.nix;
             };
           }
-          # Allow unfree for sdoj-recomp (requires dump, SDK BSD-3 but package unfree)
+          # Allow unfree packages (Steam, PICO-8, ...)
           ({ ... }: { nixpkgs.config.allowUnfree = true; })
           # Overlay for openldap to skip tests and save time
           ({ ... }: {
@@ -155,22 +158,12 @@
               # Self-packaged apps (pinned manually)
               (final: prev: {
                 kson-rs = final.callPackage ./packages/kson-rs.nix { };
-                sdoj-recomp = final.callPackage ./packages/sdoj-recomp.nix { };
                 # nixpkgs already owns `neo` (st3w/neo Matrix rain toy) -> neo-writer
                 neo-writer = final.callPackage ./packages/neo-writer.nix { };
-                # ArtCraft "Crafting Apps" suite, gated by artcraft.enable in
-                # modules/artcraft.nix. Overlays are lazy, so naming these costs
-                # nothing until something actually references them.
-                photocraft = final.callPackage ./packages/photocraft.nix { };
-                vectorcraft = final.callPackage ./packages/vectorcraft.nix { };
-                filmcraft = final.callPackage ./packages/filmcraft.nix { };
-                pdfcraft = final.callPackage ./packages/pdfcraft.nix { };
                 # PICO-8 (commercial/unfree). The purchased archive is not
                 # fetched by Nix, it has to be in the store already – see
                 # packages/pico-8.nix.
                 pico-8 = final.callPackage ./packages/pico-8.nix { };
-                # Horizon launcher (Minecraft: Java Edition 26.3 in Rust).
-                horizon-launcher = final.callPackage ./packages/horizon-launcher.nix { };
               })
             ];
           })

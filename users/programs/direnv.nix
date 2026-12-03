@@ -14,10 +14,9 @@
     stdlib = ''
       export DIRENV_WARN_TIMEOUT=0 # Fallback option to guarantee silence
 
-      use_devenv() {
-        watch_file devenv.lock
-        eval "$(devenv print-dev-env)"
-      }
+      # devenv 2.x ships its own direnv integration; `print-dev-env` was
+      # replaced by `direnv-export` in 2.0.
+      eval "$(devenv direnvrc)"
     '';
   };
 

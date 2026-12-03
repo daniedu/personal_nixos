@@ -7,14 +7,17 @@
       systemctl --user import-environment PATH XDG_CURRENT_DESKTOP XDG_SESSION_TYPE WAYLAND_DISPLAY XDG_DATA_DIRS
       systemctl --user set-environment XDG_CURRENT_DESKTOP=mango
       systemctl --user restart xdg-desktop-portal
+      awww-daemon &
+      sleep 1
+      # The centered clock is a background-layer surface; start it after the
+      # wallpaper so the wallpaper does not cover it (it stays behind windows).
+      systemctl --user restart amane-shell
       swaynotificationcenter &
       nm-applet --indicator &
       blueman-applet &
-      awww-daemon &
       otd-daemon &
       vicinae server &
       vicinae set theme stylix &
-      waybar &
       export WLR_NO_HARDWARE_CURSORS=1
     '';
 
@@ -102,7 +105,7 @@
         "SUPER+SHIFT,8,tag,8"
         "SUPER+SHIFT,9,tag,9"
 
-        "SUPER,b,spawn,toggle-waybar"
+        "SUPER,b,spawn,systemctl --user restart amane-shell"
         "SUPER,n,switch_layout"
         "SUPER+SHIFT,n,switch_layout,prev"
         "SUPER,Tab,focusstack,next"

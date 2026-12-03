@@ -52,9 +52,6 @@
     # === Gaming (SDVX) ===
     # kson-rs # DISABLED 2026-08: commented to avoid rebuild (keep packages/kson-rs.nix, use `nix build .#kson-rs`)
 
-    # === Gaming (SDOJ) ===
-    # sdoj-recomp # DISABLED 2026-08: commented to avoid rebuild (keep packages/sdoj-recomp.nix, use `nix build .#sdoj-recomp`)
-
     # === Wallpaper ===
     awww
     mpvpaper

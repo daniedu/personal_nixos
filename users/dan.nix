@@ -8,6 +8,7 @@
 {
   imports = [
     inputs.mangowm.hmModules.mango
+    inputs.amane-shell.homeManagerModules.default
     inputs.vicinae.homeManagerModules.default
     ./shell/fish.nix
     ./shell/starship.nix
@@ -18,7 +19,6 @@
     # ./text/vscode.nix
 
     ./wm/mangowm.nix
-    ./wm/waybar.nix
     ./services/vicinae.nix
 
     ./launchers/opencode.nix
@@ -27,6 +27,13 @@
     ./programs/nautilus.nix
 
     ./packages.nix
+  ];
+
+  # This machine has llvmpipe only; its Vulkan driver reports shaderFloat16 =
+  # false, so vello's shaders fail validation there. Use the GL backend.
+  systemd.user.services.amane-shell.Service.Environment = lib.mkAfter [
+    "WGPU_BACKEND=gl"
+    "LIBGL_ALWAYS_SOFTWARE=1"
   ];
 
   home.username = "dan";

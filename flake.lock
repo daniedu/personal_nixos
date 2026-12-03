@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "amane-shell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795895322,
+        "narHash": "sha256-iP1DY5A4VQoWsnZJx6tgjNf8RaSFGpVabZmYMw1YvtU=",
+        "path": "/home/work/Projects/rust/amane",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/work/Projects/rust/amane",
+        "type": "path"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -144,6 +161,23 @@
         "ref": "v2.4.0",
         "repo": "devenv",
         "type": "github"
+      }
+    },
+    "dodonpachi": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796259938,
+        "narHash": "sha256-m2CWkZnI6wMG8U2KKcsQLwH7Xa05nsu5QZNmkLyrCLA=",
+        "path": "/home/work/Projects/nixosconfig/dodonpachi",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/work/Projects/nixosconfig/dodonpachi",
+        "type": "path"
       }
     },
     "firefox-gnome-theme": {
@@ -411,6 +445,23 @@
         "owner": "nix-community",
         "repo": "home-manager",
         "type": "github"
+      }
+    },
+    "horizon": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796259938,
+        "narHash": "sha256-j3dkTVF+hVSc0cFXcplatLETZ58bD23TJyToDzAS1gU=",
+        "path": "/home/work/Projects/nixosconfig/horizon",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/work/Projects/nixosconfig/horizon",
+        "type": "path"
       }
     },
     "late-sh": {
@@ -687,9 +738,12 @@
     },
     "root": {
       "inputs": {
+        "amane-shell": "amane-shell",
         "devenv": "devenv",
+        "dodonpachi": "dodonpachi",
         "helium": "helium",
         "home-manager": "home-manager",
+        "horizon": "horizon",
         "late-sh": "late-sh",
         "mangowm": "mangowm",
         "nixpkgs": "nixpkgs_2",

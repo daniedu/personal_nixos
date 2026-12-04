@@ -6,7 +6,7 @@
       gnome.enable = false;
     };
 
-    base16Scheme = ../assets/themes/snow.yaml;
+    base16Scheme = ../assets/themes/fruits-basket.yaml;
 
     fonts = {
       monospace = {
